@@ -1,0 +1,185 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --ink: #1f2230;
+  --muted: #85899a;
+  --line: #e8e9ef;
+  --primary: #ffca62;
+  --soft-primary: #fff3d5;
+  --surface: #ffffff;
+}
+
+body {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 15% 15%, rgba(255, 202, 98, 0.28), transparent 24%),
+    linear-gradient(135deg, #f7f7fb 0%, #eceff7 100%);
+}
+
+.calendar,
+.container,
+.wrapper {
+  width: min(92vw, 460px);
+  border: 1px solid rgba(31, 34, 48, 0.06);
+  border-radius: 28px;
+  background: var(--surface);
+  box-shadow: 0 24px 60px rgba(76, 82, 112, 0.14);
+  overflow: hidden;
+}
+
+.calendar-header,
+.header,
+.month {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 26px 18px;
+}
+
+.calendar-header h2,
+.header h2,
+.month h2 {
+  font-size: 21px;
+  letter-spacing: -0.4px;
+}
+
+.calendar-header button,
+.header button,
+.month button,
+.nav-btn,
+.prev,
+.next {
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 50%;
+  background: #f5f6fa;
+  color: var(--ink);
+  font-size: 20px;
+  cursor: pointer;
+  transition: 180ms ease;
+}
+
+.calendar-header button:hover,
+.header button:hover,
+.month button:hover,
+.nav-btn:hover,
+.prev:hover,
+.next:hover {
+  background: var(--soft-primary);
+  transform: translateY(-2px);
+}
+
+.weekdays,
+.days,
+.calendar-grid,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekdays {
+  padding: 10px 18px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+.weekdays div,
+.weekdays span,
+.weekdays li {
+  list-style: none;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.days,
+.calendar-grid,
+.grid {
+  gap: 6px;
+  padding: 16px 18px 22px;
+}
+
+.day,
+.days div,
+.days span,
+.days button,
+.date,
+.calendar-grid button,
+.calendar-grid div {
+  aspect-ratio: 1;
+  min-width: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--ink);
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 160ms ease;
+}
+
+.day:hover,
+.days div:hover,
+.days span:hover,
+.days button:hover,
+.date:hover,
+.calendar-grid button:hover,
+.calendar-grid div:hover {
+  background: #f2f3f7;
+}
+
+.today,
+.active,
+.selected,
+.days .current,
+.calendar-grid .today {
+  background: var(--primary) !important;
+  color: #3a321f;
+  box-shadow: 0 8px 18px rgba(255, 182, 47, 0.32);
+}
+
+.prev-date,
+.next-date,
+.inactive,
+.other-month,
+.days .muted,
+.calendar-grid .muted {
+  color: #c3c5ce;
+}
+
+@media (max-width: 480px) {
+  body {
+    padding: 12px;
+  }
+
+  .calendar,
+  .container,
+  .wrapper {
+    border-radius: 22px;
+  }
+
+  .calendar-header,
+  .header,
+  .month {
+    padding: 20px 18px 14px;
+  }
+
+  .days,
+  .calendar-grid,
+  .grid {
+    padding-inline: 12px;
+  }
+}
